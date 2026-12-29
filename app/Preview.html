@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字形计算实验室 · OTLab</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#152f36;--line:#d8ded9;--mute:#50686a;--teal:#00645c;--lime:#d7f4ae;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1340px;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button,a{color:var(--teal)}
+button{border:0;background:transparent;padding:0}
+:focus-visible{outline:3px solid #239e94;outline-offset:3px}
+a{text-decoration-thickness:1px;text-underline-offset:4px}
+header{display:flex;align-items:center;gap:14px;padding:26px 4%;border-bottom:1px solid var(--line)}
+header strong{font:bold 23px/1 var(--mono);letter-spacing:-1px}
+header svg{color:var(--teal);width:32px;height:32px}
+header span{font-size:15px;color:var(--mute)}
+header small{margin-left:auto;font:12px var(--mono);letter-spacing:.09em}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:5%;padding:28px 4% 60px}
+nav{padding-right:15px;border-right:1px solid var(--line)}
+nav h2{font-size:12px;font-weight:500;color:var(--mute);margin:22px 0 9px 9px;letter-spacing:.09em}
+nav h2:first-child{margin-top:2px}
+nav button{width:100%;display:flex;gap:12px;padding:7px 9px;align-items:center;text-align:left;border-radius:5px;font-size:14px;color:var(--ink)}
+nav button:hover{background:#eaece5}
+nav button[aria-pressed=true]{color:white;background:var(--teal);font-weight:600}
+nav button small{font:12px var(--mono);opacity:.8}
+select{display:none}
+.line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#serial{font:13px var(--mono);color:var(--teal)}
+article{min-width:0}
+h1{font-size:clamp(30px,3vw,44px);font-weight:650;letter-spacing:-.03em;line-height:1.2;margin:11px 0 8px}
+p{margin:8px 0;color:var(--mute)}
+#desc{max-width:54em}
+#fontLink{font-size:14px}
+pre{font:14px/1.7 var(--mono);margin:0;overflow:auto;tab-size:2}
+#code{color:var(--teal);font-size:15px;padding:10px 0 19px}
+.slab{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.edit{padding:18px 25px 21px}
+label,.cap{font-size:13px;letter-spacing:.06em;font-weight:600}
+#reset{font-size:13px}
+input{width:100%;font:26px/1.6 var(--mono);margin:6px 0 0;padding:0;background:transparent;border:0;border-bottom:1px solid #adc2ba;outline:0}
+input:focus-visible{outline:0;border-color:var(--teal);box-shadow:0 1px var(--teal)}
+input[aria-invalid=true]{border-color:#b53800}
+#domain{font-size:13px;color:var(--mute);margin:6px 0 0;overflow-wrap:anywhere}
+#domain[role=alert]{color:#a43509}
+.plate{background-color:#103e40;background-image:linear-gradient(#d3ffed0a 1px,transparent 1px),linear-gradient(90deg,#d3ffed0a 1px,transparent 1px);background-size:24px 24px;color:var(--lime);padding:18px 25px 8px}
+.plate .cap{color:#e5f6ee}
+#status{font:12px var(--mono);color:#bce6d1}
+#render{font-size:clamp(33px,5.25vw,71px);line-height:2.1;min-height:2.1em;overflow:auto;white-space:pre;letter-spacing:normal;font-synthesis:none;font-feature-settings:"calt" 1,"mark" 1,"mkmk" 1,"kern" 1;text-rendering:optimizeLegibility;direction:ltr}
+.stats{padding:16px 24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--mute)}
+.stats b{font:600 15px var(--mono);color:var(--ink)}
+#route{font:13px var(--mono);margin-left:auto;color:var(--teal);overflow-wrap:anywhere}
+details{margin:24px 0 10px;border-top:1px solid #b8c7c1;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:550}
+details pre{padding:16px 18px;background:#eeefe9;max-height:500px;font-size:13px;margin-bottom:12px}
+footer{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:790px){header{padding:18px 5%;gap:9px}header small,nav{display:none}main{display:block;padding:20px 5%}
+select{display:block;margin-bottom:24px;width:100%;padding:9px;border:1px solid var(--line);background:white;border-radius:4px}
+#code{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+.edit,.plate,.stats{padding-left:16px;padding-right:16px}
+.stats{gap:6px 15px}#route{width:100%;margin-top:5px}
+#render{line-height:2.6;min-height:2.6em}#desc{font-size:15px}input{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 1h9v9H1zM12 1h8v9h-8zM22 1h9v9h-9zM12 12h8v8h-8zM12 22h8v9h-8zM22 22h9v9h-9z"/><path fill="#94b264" d="M1 22h9v9H1z"/></svg>
+<strong>OTLab</strong><span>字形计算实验室</span><small>HASKELL &nbsp;/&nbsp; OPENTYPE</small>
+</header>
+<main>
+<nav id="nav" aria-label="全部程序"></nav>
+<article>
+<select aria-label="切换程序" id="menu"></select>
+<div class="line"><span id="serial"></span><a id="fontLink" download>下载字体 ↓</a></div>
+<h1 id="name"></h1>
+<p id="desc"></p>
+<pre id="code"></pre>
+<div class="slab">
+<div class="edit">
+<div class="line"><label for="input">输入文本</label><button id="reset">恢复示例 ↺</button></div>
+<input id="input" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" aria-describedby="domain">
+<div id="domain"></div>
+</div>
+<div class="plate">
+<div class="line"><span class="cap">字体排版结果</span><span id="status" aria-live="polite"></span></div>
+<div id="render" lang="en" dir="ltr"></div>
+</div>
+<div class="stats">
+<span><b id="passes"></b> 趟查找</span>
+<span><b id="glyphs"></b> 个字形</span>
+<span><b id="size"></b> 字节</span>
+<span id="route"></span>
+</div>
+</div>
+<details><summary>查看计算图、计划与查找选择</summary><pre id="report"></pre></details>
+<footer>深色区域使用编译出的 TrueType 字体。网页把同一串输入交给浏览器排版，复制时仍会得到原文。连续输入若被排版器分段，计算会在每段重新开始。</footer>
+</article>
+</main>
+<template id="data"><!-- PROGRAMS --></template>
+<noscript>请启用 JavaScript 以切换和加载本页内嵌字体。</noscript>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const entries=Array.from(el("data").content.querySelectorAll("section"));
+const input=el("input"), out=el("render"), buttons=[], faces=new Map();
+const groups={0:"取模的三种写法",3:"扫描与共享",9:"位移与排版",13:"改写与邻域"};
+const number=i=>String(i+1).padStart(2,"0");
+let active=-1, loaded=false;
+function display(){
+  const d=entries[active].dataset;
+  const val=input.value, bad=[...val].find(c=>!d.alphabet.includes(c));
+  const valid=val.length>0 && bad===undefined;
+  const tip=el("domain");
+  tip.textContent=valid ? "可输入  "+d.alphabet : (bad===undefined ? "请输入至少一个字符" : "不支持字符 “"+bad+"”，可输入 "+d.alphabet);
+  if(valid)tip.removeAttribute("role");else tip.setAttribute("role","alert");
+  input.setAttribute("aria-invalid",String(!valid));
+  out.textContent=loaded&&valid ? val : "";
+}
+async function choose(i){
+  const row=entries[i],d=row.dataset;
+  const keep=i<3&&active>=0&&active<3;
+  active=i;loaded=false;
+  if(!keep)input.value=d.sample;
+  el("menu").selectedIndex=i;
+  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  el("serial").textContent=number(i)+" / "+d.key;
+  for(const k of ["name","passes","glyphs","size"])el(k).textContent=d[k];
+  el("desc").textContent=row.children[0].textContent;
+  el("code").textContent=row.children[1].textContent;
+  el("report").textContent=row.children[2].textContent;
+  el("route").textContent=d.encoding;
+  el("status").textContent="加载字体…";
+  const url="data:font/ttf;base64,"+d.font;
+  el("fontLink").href=url;el("fontLink").download=d.key+".ttf";
+  display();
+  const family="OTLab"+d.id;
+  try{
+    if(!faces.has(i)){
+      const face=new FontFace(family,"url("+url+")");
+      document.fonts.add(face);
+      faces.set(i,face.load());
+    }
+    await faces.get(i);
+    if(active!==i)return;
+    out.style.fontFamily=family;loaded=true;
+    el("status").textContent="TTF · 已加载";
+    display();
+  }catch(err){
+    if(active===i)el("status").textContent="字体加载失败";
+  }
+}
+entries.forEach((row,i)=>{
+  if(groups[i]){const h=document.createElement("h2");h.textContent=groups[i];el("nav").append(h)}
+  const b=document.createElement("button"),n=document.createElement("small");
+  n.textContent=number(i);b.append(n,row.dataset.name);
+  b.addEventListener("click",()=>location.hash=row.dataset.key);
+  buttons.push(b);el("nav").append(b);
+  el("menu").add(new Option(number(i)+"  "+row.dataset.name,row.dataset.key));
+});
+el("menu").addEventListener("change",e=>location.hash=e.target.value);
+el("reset").addEventListener("click",()=>{input.value=entries[active].dataset.sample;display();input.focus()});
+input.addEventListener("input",display);
+function navigate(){choose(Math.max(0,entries.findIndex(row=>row.dataset.key===location.hash.slice(1))))}
+addEventListener("hashchange",navigate);navigate();
+</script>
+</body></html>

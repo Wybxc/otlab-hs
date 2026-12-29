@@ -1,0 +1,102 @@
+cabal-version:      3.0
+name:               otlab-hs
+version:            0.1.0.0
+synopsis:           Compile finite stream programs into OpenType fonts
+description:        Typed Haskell EDSL, finite planning, lookup selection, interpreter and TrueType writer.
+category:           Language
+build-type:         Simple
+license:            LicenseRef-Unspecified
+maintainer:         Project authors
+extra-source-files: examples/Checks.hs
+                    examples/Maps.hs
+                    examples/Walk.hs
+                    README.md
+                    docs/*.md
+                    demo/index.html
+                    demo/*.txt
+                    demo/*.otir
+                    demo/*.ttf
+                    bench/*.txt
+                    bench/*.pairs
+                    bench/*.profile
+                    bench/*.otir
+                    bench/*.ttf
+                    cabal.project
+                    test/Golden.txt
+                    test/Stress.hs
+                    test/reject.sh
+                    test/reject/*.hs
+                    Makefile
+data-files:         app/Preview.html
+
+flag harfbuzz
+  description: Enable in-process engine tests and the local measurement tool
+  default:     False
+  manual:      True
+
+common settings
+  default-language: GHC2021
+  ghc-options:      -Wall
+  build-depends:    base >=4.18 && <5, bytestring >=0.11 && <0.14, containers >=0.6 && <0.10
+
+library
+  import:           settings
+  hs-source-dirs:   src
+  build-depends:    mtl >=2.2 && <2.5, text >=2.0 && <2.3
+  exposed-modules:  OTLab
+                    OTLab.Symbolic
+                    OTLab.Stages
+                    OTLab.Pipeline
+                    OTLab.Profile
+  other-modules:    OTLab.Types
+                    OTLab.Language
+                    OTLab.Graph
+                    OTLab.Optimize
+                    OTLab.Reference
+                    OTLab.Schedule
+                    OTLab.Table
+                    OTLab.Plan
+                    OTLab.Primitive
+                    OTLab.Lower
+                    OTLab.Lookup
+                    OTLab.Machine
+                    OTLab.Cost
+                    OTLab.Cover
+                    OTLab.Compiler
+                    OTLab.Font
+                    OTLab.Font.Binary
+                    OTLab.Font.Layout
+                    OTLab.Font.Outlines
+
+executable otlab-hs
+  import:           settings
+  hs-source-dirs:   app, examples
+  main-is:          Main.hs
+  other-modules:    Programs, Gallery, Paths_otlab_hs
+  autogen-modules:  Paths_otlab_hs
+  cpp-options:      -DPACKAGE_DATA
+  build-depends:    otlab-hs, text >=2.0 && <2.3, directory >=1.3 && <1.5, filepath >=1.4 && <1.7
+
+test-suite golden
+  import:           settings
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test, examples
+  main-is:          Spec.hs
+  other-modules:    Programs, ProgramsExtra
+  build-depends:    otlab-hs
+  if flag(harfbuzz)
+    hs-source-dirs:  native
+    other-modules:   HarfBuzz, Timing
+    pkgconfig-depends: harfbuzz
+    cpp-options:     -DWITH_HARFBUZZ
+
+executable otlab-measure
+  import:           settings
+  hs-source-dirs:   native, examples
+  main-is:          Measure.hs
+  other-modules:    HarfBuzz, Timing, Calibration, Programs
+  build-depends:    otlab-hs
+  if flag(harfbuzz)
+    pkgconfig-depends: harfbuzz
+  else
+    buildable: False

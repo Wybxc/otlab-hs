@@ -1,0 +1,16 @@
+IR {cmap = fromList [('0',G 1 0),('1',G 2 0),('2',G 3 0),('3',G 4 0),('4',G 5 0),('5',G 6 0),('6',G 7 0),('7',G 8 0),('8',G 9 0),('9',G 10 0)]
+   ,metrics = fromList
+      [(G 0 0,Metric {outline = Nothing, width = 0})
+      ,(G 1 0,Metric {outline = Just "0", width = 600})
+      ,(G 2 0,Metric {outline = Just "1", width = 600})
+      ,(G 3 0,Metric {outline = Just "2", width = 600})
+      ,(G 4 0,Metric {outline = Just "3", width = 600})
+      ,(G 5 0,Metric {outline = Just "4", width = 600})
+      ,(G 6 0,Metric {outline = Just "5", width = 600})
+      ,(G 7 0,Metric {outline = Just "6", width = 600})
+      ,(G 8 0,Metric {outline = Just "0", width = 600})
+      ,(G 9 0,Metric {outline = Just "1", width = 600})
+      ,(G 10 0,Metric {outline = Just "2", width = 600})]
+   ,lookups =
+      []
+   }

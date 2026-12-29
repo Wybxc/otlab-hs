@@ -1,0 +1,103 @@
+HarfBuzz 15.2.0    model units: weighted picoseconds, HarfBuzz 15.2.0 / aarch64-darwin
+Workload: [(1,"0110011001100110"),(1,"0110011001100110011001100110011001100110011001100110011001100110"),(1,"1000000000000000000000000000000000000000000000000000000000000000"),(1,"0000000000000000000000000000000000000000000000000000000000000001"),(1,"0000000000000000000000000000000000000000000000000000000000000000")]
+#0  separate/Serial   work=74923575   passes=3   glyphs=14   bytes=2616   cuts=[[0],[1,2],[3,4],[5]]
+#1  separate/Serial   work=76096327   passes=3   glyphs=15   bytes=2288   cuts=[[0,1],[2,3],[4],[5]]
+#2  separate/Serial   work=78161848   passes=4   glyphs=14   bytes=2148   cuts=[[0],[1,2],[3],[4],[5]]
+#3  separate/Serial   work=80406129   passes=2   glyphs=17   bytes=3832   cuts=[[0,1],[2,3,4],[5]]
+#4  separate/Serial   work=82777866   passes=5   glyphs=14   bytes=2116   cuts=[[0],[1],[2],[3],[4],[5]]
+#5  separate/Serial   work=194034424   passes=1   glyphs=51   bytes=14896   cuts=[[0,1,2,3,4],[5]]
+ 3  #0     16.806 us  delta   +0.341  h 0.120  Slower
+ 3  #1     17.250 us  delta   +0.772  h 0.348  Slower
+ 3  #2     18.994 us  delta   +2.519  h 0.247  Slower
+ 3  #3     16.478 us  delta   +0.000  h 0.000  Leader
+ 3  #4     21.078 us  delta   +4.588  h 0.066  Slower
+ 3  #5     36.303 us  delta  +19.822  h 0.127  Slower
+Selected #3
+
+1  Source graph
+%0 = Input "01"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Scan Forward(%1)  :: Items Int
+%3 = Scan Forward(%2)  :: Items Int
+%4 = Scan Forward(%3)  :: Items Int
+%5 = Scan Forward(%4)  :: Items Int
+%6 = Scan Forward(%5)  :: Items Int
+%7 = MapHost(%6)  :: Items Ink
+outputs %7
+
+2  Specialized graph   separate/Serial
+%0 = Input "01"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Scan Forward(%1)  :: Items Int
+%3 = Scan Forward(%2)  :: Items Int
+%4 = Scan Forward(%3)  :: Items Int
+%5 = Scan Forward(%4)  :: Items Int
+%6 = Scan Forward(%5)  :: Items Int
+%7 = MapHost(%6)  :: Items Ink
+outputs %7
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Scan Forward states=3 inputs=2 preview=None   Scan Forward   nodes=[2]   live=[2]
+S1   Scan Forward states=2 inputs=3 preview=None   Scan Forward   nodes=[3]   live=[3]
+S2   Scan Forward states=2 inputs=2 preview=None   Scan Forward   nodes=[4]   live=[4]
+S3   Scan Forward states=2 inputs=2 preview=None   Scan Forward   nodes=[5]   live=[5]
+S4   Scan Forward states=2 inputs=2 preview=None   Scan Forward   nodes=[6,7]   live=[7]
+S5   Advance   static widths   nodes=[]   live=[]
+
+4  Schedule candidates  (weighted work, not time)
+separate/Serial   work=74923575   passes=3   glyphs=14   bytes=2616   cuts=[[0],[1,2],[3,4],[5]]
+separate/Serial   work=76096327   passes=3   glyphs=15   bytes=2288   cuts=[[0,1],[2,3],[4],[5]]
+separate/Serial   work=76908500   passes=3   glyphs=15   bytes=2660   cuts=[[0,1],[2],[3,4],[5]]
+separate/Serial   work=78161848   passes=4   glyphs=14   bytes=2148   cuts=[[0],[1,2],[3],[4],[5]]
+separate/Serial   work=78727420   passes=4   glyphs=14   bytes=2136   cuts=[[0],[1],[2,3],[4],[5]]
+separate/Serial   work=79539593   passes=4   glyphs=14   bytes=2556   cuts=[[0],[1],[2],[3,4],[5]]
+separate/Serial   work=80146773   passes=4   glyphs=15   bytes=2220   cuts=[[0,1],[2],[3],[4],[5]]
+separate/Serial   work=80406129   passes=2   glyphs=17   bytes=3832   cuts=[[0,1],[2,3,4],[5]]
+separate/Serial   work=82413553   passes=3   glyphs=16   bytes=2360   cuts=[[0],[1,2,3],[4],[5]]
+separate/Serial   work=82777866   passes=5   glyphs=14   bytes=2116   cuts=[[0],[1],[2],[3],[4],[5]]
+separate/Serial   work=83037222   passes=3   glyphs=16   bytes=3584   cuts=[[0],[1],[2,3,4],[5]]
+separate/Serial   work=87046183   passes=2   glyphs=19   bytes=3132   cuts=[[0,1,2],[3,4],[5]]
+separate/Serial   work=90284456   passes=3   glyphs=19   bytes=2568   cuts=[[0,1,2],[3],[4],[5]]
+separate/Serial   work=105174934   passes=2   glyphs=22   bytes=5860   cuts=[[0],[1,2,3,4],[5]]
+separate/Serial   work=117083820   passes=2   glyphs=29   bytes=3412   cuts=[[0,1,2,3],[4],[5]]
+separate/Serial   work=194034424   passes=1   glyphs=51   bytes=14896   cuts=[[0,1,2,3,4],[5]]
+
+5  Covers for chosen plan   paths=16
+  (0,0) -> (1,0)   GSUB6  work=20810491
+* (0,0) -> (2,0)   GSUB6  work=33993398
+  (0,0) -> (3,0)   GSUB6  work=59619448
+  (0,0) -> (4,0)   GSUB6  work=101501848
+  (0,0) -> (5,0)   GSUB6  work=194034424
+  (1,0) -> (2,1)   GSUB6  work=15814000
+  (1,0) -> (3,1)   GSUB6  work=26686349
+  (1,0) -> (4,1)   GSUB6  work=46021090
+  (1,0) -> (5,1)   GSUB6  work=84364443
+  (2,0) -> (3,2)   GSUB6  work=15488367
+  (2,0) -> (4,2)   GSUB6  work=26520957
+* (2,0) -> (5,2)   GSUB6  work=46412731
+  (2,1) -> (3,2)   GSUB6  work=15488367
+  (2,1) -> (4,2)   GSUB6  work=26520957
+  (2,1) -> (5,2)   GSUB6  work=46412731
+  (3,0) -> (4,3)   GSUB6  work=15083036
+  (3,0) -> (5,3)   GSUB6  work=27426735
+  (3,1) -> (4,3)   GSUB6  work=15083036
+  (3,1) -> (5,3)   GSUB6  work=27426735
+  (3,2) -> (4,3)   GSUB6  work=15083036
+  (3,2) -> (5,3)   GSUB6  work=27426735
+  (4,0) -> (5,4)   GSUB6  work=15581972
+  (4,1) -> (5,4)   GSUB6  work=15581972
+  (4,2) -> (5,4)   GSUB6  work=15581972
+  (4,3) -> (5,4)   GSUB6  work=15581972
+  (5,0) -> (6,0)     work=0
+  (5,1) -> (6,0)     work=0
+* (5,2) -> (6,0)     work=0
+  (5,3) -> (6,0)     work=0
+  (5,4) -> (6,0)     work=0
+
+6  Selected lookup IR
+S[0,1] -> L0 GSUB6 rows=6
+S[2,3,4] -> L1 GSUB6 rows=8
+S[5] -> static hmtx
+
+separate/Serial   work=80406129   passes=2   glyphs=17   bytes=3832   cuts=[[0,1],[2,3,4],[5]]

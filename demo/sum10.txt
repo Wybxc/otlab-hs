@@ -1,0 +1,49 @@
+1  Source graph
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Local(%1)  :: Items Int
+%3 = Scan Forward(%2)  :: Items Int
+%4 = MapHost(%3)  :: Items Ink
+outputs %4
+
+2  Specialized graph   separate/Serial
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Local(%1)  :: Items Int
+%3 = Scan Forward(%2)  :: Items Int
+%4 = MapHost(%3)  :: Items Ink
+outputs %4
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Local Forward states=1 inputs=10 preview=ReadAt 1   snapshot window   nodes=[2]   live=[2]
+S1   Scan Forward states=10 inputs=10 preview=None   Scan Forward   nodes=[3,4]   live=[4]
+S2   Advance   static widths   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=12455   passes=2   glyphs=31   bytes=5404   cuts=[[0],[1],[2]]
+
+5  Covers for chosen plan   paths=2
+* (0,0) -> (1,0)   GSUB6  score=6259
+  (0,0) -> (2,0)   GSUB6  score=46749
+* (1,0) -> (2,0)   GSUB6  score=6196
+* (2,0) -> (3,0)     score=0
+
+6  Selected lookup IR
+S[0] -> L0 GSUB6 rows=10
+S[1] -> L1 GSUB6 rows=10
+S[2] -> static hmtx
+
+separate/Serial   score=12455   passes=2   glyphs=31   bytes=5404   cuts=[[0],[1],[2]]
+
+7  Execution
+Input "31415926"   origin:gid
+cmap   0:g4 1:g2 2:g5 3:g2 4:g6 5:g10 6:g3 7:g7
+L0 GSUB6   0:g15 1:g16 2:g16 3:g17 4:g15 5:g12 6:g19 7:g17
+  Work {sizeIn = 8, cursors = 8, covered = 8, hits = 8, rejects = 30, passedReads = 7, failedReads = 21, boundaries = 9, switches = 7, helpers = 8, writes = 8, added = 0, removed = 0, travel = 0}
+L1 GSUB6   0:g25 1:g30 2:g25 3:g21 4:g25 5:g26 6:g24 7:g30
+  Work {sizeIn = 8, cursors = 8, covered = 8, hits = 8, rejects = 41, passedReads = 6, failedReads = 32, boundaries = 9, switches = 7, helpers = 8, writes = 8, added = 0, removed = 0, travel = 0}
+hmtx   0:g25 1:g30 2:g25 3:g21 4:g25 5:g26 6:g24 7:g30
+visible   49404539
+origin, symbol, (dx, dy, advance)
+0=4 (0,0,600)  1=9 (0,0,600)  2=4 (0,0,600)  3=0 (0,0,600)  4=4 (0,0,600)  5=5 (0,0,600)  6=3 (0,0,600)  7=9 (0,0,600)

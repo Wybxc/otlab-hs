@@ -1,0 +1,13 @@
+IR {cmap = fromList [('0',G 1 0),('1',G 2 0)]
+   ,metrics = fromList
+      [(G 0 0,Metric {outline = Nothing, width = 0})
+      ,(G 1 0,Metric {outline = Nothing, width = 0})
+      ,(G 2 0,Metric {outline = Nothing, width = 0})
+      ,(G 3 0,Metric {outline = Just "0", width = 600})
+      ,(G 4 0,Metric {outline = Just "0", width = 480})
+      ,(G 5 0,Metric {outline = Just "1", width = 600})
+      ,(G 6 0,Metric {outline = Just "1", width = 560})]
+   ,lookups =
+      [Chain [Rule {behind = [], change = fromList [(G 1 0,G 4 0),(G 2 0,G 6 0)], ahead = [fromList [G 1 0,G 2 0]]},Rule {behind = [], change = fromList [(G 1 0,G 3 0),(G 2 0,G 5 0)], ahead = []}]
+      ,Connect (fromList [(G 3 0,(480,96)),(G 4 0,(480,96)),(G 5 0,(560,-64)),(G 6 0,(560,-64))]) (fromList [(G 3 0,(0,0)),(G 4 0,(0,0)),(G 5 0,(0,0)),(G 6 0,(0,0))])]
+   }

@@ -1,0 +1,15 @@
+HarfBuzz 15.2.0 / aarch64-darwin
+399 training pairs, 222/222 held-out pairs with a model
+Held-out absolute error, ns/char: median 10.079, p90 26.510
+fixed cursors covered hits rejects goodReads badReads boundaries switches helpers writes inserted removed travel hitLogRules
+GPOS1 6
+GPOS3 6
+GPOS4 6
+GPOS6 6
+GSUB1 9
+GSUB2 87
+GSUB4 3
+GSUB5 6
+GSUB6 222
+GSUB8 48
+

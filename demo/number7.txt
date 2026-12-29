@@ -1,0 +1,49 @@
+1  Source graph
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Decimal(%1)  :: Scalar Natural
+%3 = Mod 7(%2)  :: Scalar Natural
+%4 = MapHost(%3)  :: Scalar Ink
+outputs %4
+
+2  Specialized graph   separate/Serial
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%3 = Fold mod 7(%1)  :: Scalar Natural
+%4 = MapHost(%3)  :: Scalar Ink
+outputs %4
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Scan Forward states=7 inputs=10 preview=None   Fold mod 7   nodes=[3,4]   live=[4]
+S1   Local Forward states=1 inputs=7 preview=HasNext   retain tails only at the end   nodes=[]   live=[]
+S2   Advance   static widths   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=6823   passes=2   glyphs=19   bytes=3452   cuts=[[0],[1],[2]]
+
+5  Covers for chosen plan   paths=2
+* (0,0) -> (1,0)   GSUB6  score=4562
+  (0,0) -> (2,0)   GSUB6  score=8278
+* (1,0) -> (2,1)   GSUB6  score=2261
+  (2,0) -> (3,0)     score=0
+* (2,1) -> (3,0)     score=0
+
+6  Selected lookup IR
+S[0] -> L0 GSUB6 rows=7
+S[1] -> L1 GSUB6 rows=2
+S[2] -> static hmtx
+
+separate/Serial   score=6823   passes=2   glyphs=19   bytes=3452   cuts=[[0],[1],[2]]
+
+7  Execution
+Input "987"   origin:gid
+cmap   0:g10 1:g9 2:g8
+L0 GSUB6   0:g13 1:g11 2:g11
+  Work {sizeIn = 3, cursors = 3, covered = 3, hits = 3, rejects = 13, passedReads = 1, failedReads = 7, boundaries = 6, switches = 2, helpers = 3, writes = 3, added = 0, removed = 0, travel = 0}
+L1 GSUB6   0:g18 1:g18 2:g11
+  Work {sizeIn = 3, cursors = 3, covered = 3, hits = 3, rejects = 1, passedReads = 2, failedReads = 0, boundaries = 1, switches = 1, helpers = 3, writes = 3, added = 0, removed = 0, travel = 0}
+hmtx   0:g18 1:g18 2:g11
+visible   0
+origin, symbol, (dx, dy, advance)
+2=0 (0,0,600)

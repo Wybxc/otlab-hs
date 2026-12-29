@@ -1,0 +1,68 @@
+1  Source graph
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Fold(%1)  :: Scalar Int
+%3 = Broadcast(%2)  :: Items Int
+%4 = Zip(%1, %3)  :: Items [Ink]
+%5 = MapHost(%2)  :: Scalar Ink
+outputs %4, %5
+
+2  Specialized graph   separate/Serial
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Fold(%1)  :: Scalar Int
+%3 = Broadcast(%2)  :: Items Int
+%4 = Zip(%1, %3)  :: Items [Ink]
+%5 = MapHost(%2)  :: Scalar Ink
+outputs %4, %5
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Scan Forward states=10 inputs=10 preview=None   Fold   nodes=[2,5]   live=[1,2,5]
+S1   Scan Backward states=10 inputs=55 preview=None   Broadcast   nodes=[3,4]   live=[4,5]
+S2   Local Forward states=1 inputs=415 preview=HasNext   retain tails only at the end   nodes=[]   live=[]
+S3   Rewrite/expand 497   expand owned fragments   nodes=[]   live=[]
+S4   Advance   static widths   nodes=[]   live=[]
+S5   Offset   ink placement   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=19206   passes=5   glyphs=719   bytes=30928   cuts=[[0],[1],[2],[3],[4],[5]]
+
+5  Covers for chosen plan   paths=1
+* (0,0) -> (1,0)   GSUB6  score=6571
+* (1,0) -> (2,0)   GSUB8  score=5021
+* (2,0) -> (3,0)   GSUB6  score=2261
+* (3,0) -> (4,0)   GSUB2  score=2548
+* (4,0) -> (5,0)     score=0
+* (5,0) -> (6,0)   GPOS1  score=2805
+
+6  Selected lookup IR
+S[0] -> L0 GSUB6 rows=10
+S[1] -> L1 GSUB8 rows=10
+S[2] -> L2 GSUB6 rows=2
+S[3] -> L3 GSUB2 rows=497
+S[4] -> static hmtx
+S[5] -> L4 GPOS1 rows=66
+
+separate/Serial   score=19206   passes=5   glyphs=719   bytes=30928   cuts=[[0],[1],[2],[3],[4],[5]]
+S0+2: incompatible direction or preview
+S0+3: incompatible direction or preview
+S1+2: incompatible direction or preview
+
+7  Execution
+Input "31425"   origin:gid
+cmap   0:g4 1:g2 2:g5 3:g3 4:g6
+L0 GSUB6   0:g14 1:g25 2:g15 3:g29 4:g16
+  Work {sizeIn = 5, cursors = 5, covered = 5, hits = 5, rejects = 19, passedReads = 4, failedReads = 10, boundaries = 9, switches = 2, helpers = 5, writes = 5, added = 0, removed = 0, travel = 0}
+L1 GSUB8   0:g373 1:g380 2:g374 3:g383 4:g79
+  Work {sizeIn = 5, cursors = 5, covered = 5, hits = 5, rejects = 25, passedReads = 4, failedReads = 16, boundaries = 9, switches = 1, helpers = 0, writes = 5, added = 0, removed = 0, travel = 0}
+L2 GSUB6   0:g584 1:g566 2:g593 3:g575 4:g79
+  Work {sizeIn = 5, cursors = 5, covered = 5, hits = 5, rejects = 1, passedReads = 4, failedReads = 0, boundaries = 1, switches = 1, helpers = 5, writes = 5, added = 0, removed = 0, travel = 0}
+L3 GSUB2   0:g670 0:g646 1:g658 1:g644 2:g676 2:g647 3:g664 3:g645 4:g681 4:g648 4:g714
+  Work {sizeIn = 5, cursors = 5, covered = 5, hits = 5, rejects = 0, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 11, added = 6, removed = 0, travel = 0}
+hmtx   0:g670 0:g646 1:g658 1:g644 2:g676 2:g647 3:g664 3:g645 4:g681 4:g648 4:g714
+L4 GPOS1   0:g670 0:g646 1:g658 1:g644 2:g676 2:g647 3:g664 3:g645 4:g681 4:g648 4:g714
+  Work {sizeIn = 11, cursors = 11, covered = 10, hits = 10, rejects = 0, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 10, added = 0, removed = 0, travel = 0}
+visible   dot_3dot_1dot_4dot_2dot_5|5
+origin, symbol, (dx, dy, advance)
+0=dot (145,500,0)  0=_3 (150,-115,600)  1=dot (145,300,0)  1=_1 (150,-115,600)  2=dot (145,600,0)  2=_4 (150,-115,600)  3=dot (145,400,0)  3=_2 (150,-115,600)  4=dot (145,700,0)  4=_5 (150,-115,600)  4=|5 (0,0,600)

@@ -1,0 +1,13 @@
+IR {cmap = fromList [('A',G 1 0)]
+   ,metrics = fromList
+      [(G 0 0,Metric {outline = Nothing, width = 0})
+      ,(G 1 0,Metric {outline = Just "A", width = 600})
+      ,(G 2 0,Metric {outline = Nothing, width = 0})
+      ,(G 3 0,Metric {outline = Just "A", width = 600})
+      ,(G 4 0,Metric {outline = Just "0", width = 600})
+      ,(G 5 0,Metric {outline = Just "1", width = 600})]
+   ,lookups =
+      [Ligate [([G 1 0,G 1 0],G 3 0)]
+      ,Single (fromList [(G 1 0,G 2 0),(G 2 0,G 2 0),(G 3 0,G 3 0)])
+      ,Expand (fromList [(G 2 0,[G 5 0,G 4 0])])]
+   }

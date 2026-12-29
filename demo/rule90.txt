@@ -1,0 +1,58 @@
+1  Source graph
+%0 = Input "01"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Local(%1)  :: Items Int
+%3 = Local(%2)  :: Items Int
+%4 = Local(%3)  :: Items Int
+%5 = MapHost(%4)  :: Items Ink
+outputs %5
+
+2  Specialized graph   separate/Serial
+%0 = Input "01"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Local(%1)  :: Items Int
+%3 = Local(%2)  :: Items Int
+%4 = Local(%3)  :: Items Int
+%5 = MapHost(%4)  :: Items Ink
+outputs %5
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Local Forward states=2 inputs=2 preview=ReadAt 1   snapshot window   nodes=[2]   live=[2]
+S1   Local Forward states=2 inputs=2 preview=ReadAt 1   snapshot window   nodes=[3]   live=[3]
+S2   Local Forward states=2 inputs=2 preview=ReadAt 1   snapshot window   nodes=[4,5]   live=[5]
+S3   Advance   static widths   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=10415   passes=3   glyphs=15   bytes=2544   cuts=[[0],[1],[2],[3]]
+
+5  Covers for chosen plan   paths=1
+* (0,0) -> (1,0)   GSUB6  score=3520
+* (1,0) -> (2,0)   GSUB6  score=3295
+* (2,0) -> (3,0)   GSUB6  score=3600
+* (3,0) -> (4,0)     score=0
+
+6  Selected lookup IR
+S[0] -> L0 GSUB6 rows=4
+S[1] -> L1 GSUB6 rows=4
+S[2] -> L2 GSUB6 rows=4
+S[3] -> static hmtx
+
+separate/Serial   score=10415   passes=3   glyphs=15   bytes=2544   cuts=[[0],[1],[2],[3]]
+S0+2: incompatible direction or preview
+S0+3: incompatible direction or preview
+S1+2: incompatible direction or preview
+
+7  Execution
+Input "000010000"   origin:gid
+cmap   0:g1 1:g1 2:g1 3:g1 4:g2 5:g1 6:g1 7:g1 8:g1
+L0 GSUB6   0:g3 1:g3 2:g3 3:g5 4:g4 5:g5 6:g3 7:g3 8:g3
+  Work {sizeIn = 9, cursors = 9, covered = 9, hits = 9, rejects = 24, passedReads = 2, failedReads = 22, boundaries = 3, switches = 4, helpers = 9, writes = 9, added = 0, removed = 0, travel = 0}
+L1 GSUB6   0:g7 1:g7 2:g9 3:g8 4:g7 5:g8 6:g9 7:g7 8:g7
+  Work {sizeIn = 9, cursors = 9, covered = 9, hits = 9, rejects = 21, passedReads = 4, failedReads = 19, boundaries = 3, switches = 6, helpers = 9, writes = 9, added = 0, removed = 0, travel = 0}
+L2 GSUB6   0:g11 1:g13 2:g12 3:g13 4:g11 5:g13 6:g12 7:g13 8:g11
+  Work {sizeIn = 9, cursors = 9, covered = 9, hits = 9, rejects = 21, passedReads = 4, failedReads = 20, boundaries = 3, switches = 8, helpers = 9, writes = 9, added = 0, removed = 0, travel = 0}
+hmtx   0:g11 1:g13 2:g12 3:g13 4:g11 5:g13 6:g12 7:g13 8:g11
+visible   010101010
+origin, symbol, (dx, dy, advance)
+0=0 (0,0,600)  1=1 (0,0,600)  2=0 (0,0,600)  3=1 (0,0,600)  4=0 (0,0,600)  5=1 (0,0,600)  6=0 (0,0,600)  7=1 (0,0,600)  8=0 (0,0,600)

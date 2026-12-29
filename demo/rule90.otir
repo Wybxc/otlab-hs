@@ -1,0 +1,22 @@
+IR {cmap = fromList [('0',G 1 0),('1',G 2 0)]
+   ,metrics = fromList
+      [(G 0 0,Metric {outline = Nothing, width = 0})
+      ,(G 1 0,Metric {outline = Nothing, width = 0})
+      ,(G 2 0,Metric {outline = Nothing, width = 0})
+      ,(G 3 0,Metric {outline = Nothing, width = 0})
+      ,(G 3 1,Metric {outline = Nothing, width = 0})
+      ,(G 4 0,Metric {outline = Nothing, width = 0})
+      ,(G 4 1,Metric {outline = Nothing, width = 0})
+      ,(G 5 0,Metric {outline = Nothing, width = 0})
+      ,(G 5 1,Metric {outline = Nothing, width = 0})
+      ,(G 6 0,Metric {outline = Nothing, width = 0})
+      ,(G 6 1,Metric {outline = Nothing, width = 0})
+      ,(G 7 0,Metric {outline = Just "0", width = 600})
+      ,(G 7 1,Metric {outline = Just "0", width = 600})
+      ,(G 8 0,Metric {outline = Just "1", width = 600})
+      ,(G 8 1,Metric {outline = Just "1", width = 600})]
+   ,lookups =
+      [Chain [Rule {behind = [fromList [G 3 1,G 4 1]], change = fromList [(G 1 0,G 3 0),(G 2 0,G 3 1)], ahead = [fromList [G 2 0]]},Rule {behind = [fromList [G 3 1,G 4 1]], change = fromList [(G 1 0,G 4 0),(G 2 0,G 4 1)], ahead = []},Rule {behind = [], change = fromList [(G 1 0,G 4 0),(G 2 0,G 4 1)], ahead = [fromList [G 2 0]]},Rule {behind = [], change = fromList [(G 1 0,G 3 0),(G 2 0,G 3 1)], ahead = []}]
+      ,Chain [Rule {behind = [fromList [G 5 1,G 6 1]], change = fromList [(G 3 0,G 5 0),(G 3 1,G 5 0),(G 4 0,G 5 1),(G 4 1,G 5 1)], ahead = [fromList [G 4 0,G 4 1]]},Rule {behind = [fromList [G 5 1,G 6 1]], change = fromList [(G 3 0,G 6 0),(G 3 1,G 6 0),(G 4 0,G 6 1),(G 4 1,G 6 1)], ahead = []},Rule {behind = [], change = fromList [(G 3 0,G 6 0),(G 3 1,G 6 0),(G 4 0,G 6 1),(G 4 1,G 6 1)], ahead = [fromList [G 4 0,G 4 1]]},Rule {behind = [], change = fromList [(G 3 0,G 5 0),(G 3 1,G 5 0),(G 4 0,G 5 1),(G 4 1,G 5 1)], ahead = []}]
+      ,Chain [Rule {behind = [fromList [G 7 1,G 8 1]], change = fromList [(G 5 0,G 7 0),(G 5 1,G 7 0),(G 6 0,G 7 1),(G 6 1,G 7 1)], ahead = [fromList [G 6 0,G 6 1]]},Rule {behind = [fromList [G 7 1,G 8 1]], change = fromList [(G 5 0,G 8 0),(G 5 1,G 8 0),(G 6 0,G 8 1),(G 6 1,G 8 1)], ahead = []},Rule {behind = [], change = fromList [(G 5 0,G 8 0),(G 5 1,G 8 0),(G 6 0,G 8 1),(G 6 1,G 8 1)], ahead = [fromList [G 6 0,G 6 1]]},Rule {behind = [], change = fromList [(G 5 0,G 7 0),(G 5 1,G 7 0),(G 6 0,G 7 1),(G 6 1,G 7 1)], ahead = []}]]
+   }

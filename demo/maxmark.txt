@@ -1,0 +1,63 @@
+1  Source graph
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Fold(%1)  :: Scalar Int
+%3 = Broadcast(%2)  :: Items Int
+%4 = Zip(%1, %3)  :: Items Ink
+%5 = MapHost(%2)  :: Scalar Ink
+outputs %4, %5
+
+2  Specialized graph   separate/Serial
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = Fold(%1)  :: Scalar Int
+%3 = Broadcast(%2)  :: Items Int
+%4 = Zip(%1, %3)  :: Items Ink
+%5 = MapHost(%2)  :: Scalar Ink
+outputs %4, %5
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Scan Forward states=10 inputs=10 preview=None   Fold   nodes=[2,5]   live=[1,2,5]
+S1   Scan Backward states=11 inputs=55 preview=None   Broadcast   nodes=[3,4]   live=[4,5]
+S2   Local Forward states=1 inputs=110 preview=HasNext   retain tails only at the end   nodes=[]   live=[]
+S3   Rewrite/expand 110   expand owned fragments   nodes=[]   live=[]
+S4   Advance   static widths   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=14658   passes=4   glyphs=666   bytes=31004   cuts=[[0],[1],[2],[3],[4]]
+
+5  Covers for chosen plan   paths=1
+* (0,0) -> (1,0)   GSUB6  score=6571
+* (1,0) -> (2,0)   GSUB8  score=5434
+* (2,0) -> (3,0)   GSUB6  score=2261
+* (3,0) -> (4,0)   GSUB2  score=392
+* (4,0) -> (5,0)     score=0
+
+6  Selected lookup IR
+S[0] -> L0 GSUB6 rows=10
+S[1] -> L1 GSUB8 rows=11
+S[2] -> L2 GSUB6 rows=2
+S[3] -> L3 GSUB2 rows=110
+S[4] -> static hmtx
+
+separate/Serial   score=14658   passes=4   glyphs=666   bytes=31004   cuts=[[0],[1],[2],[3],[4]]
+S0+2: incompatible direction or preview
+S0+3: incompatible direction or preview
+S1+2: incompatible direction or preview
+
+7  Execution
+Input "319429"   origin:gid
+cmap   0:g4 1:g2 2:g10 3:g5 4:g3 5:g10
+L0 GSUB6   0:g14 1:g25 2:g20 3:g61 4:g59 5:g20
+  Work {sizeIn = 6, cursors = 6, covered = 6, hits = 6, rejects = 37, passedReads = 5, failedReads = 28, boundaries = 9, switches = 2, helpers = 6, writes = 6, added = 0, removed = 0, travel = 0}
+L1 GSUB8   0:g507 1:g120 2:g75 3:g444 4:g426 5:g75
+  Work {sizeIn = 6, cursors = 6, covered = 6, hits = 6, rejects = 55, passedReads = 5, failedReads = 45, boundaries = 10, switches = 1, helpers = 0, writes = 6, added = 0, removed = 0, travel = 0}
+L2 GSUB6   0:g629 1:g627 2:g625 3:g630 4:g628 5:g75
+  Work {sizeIn = 6, cursors = 6, covered = 6, hits = 6, rejects = 1, passedReads = 5, failedReads = 0, boundaries = 1, switches = 1, helpers = 6, writes = 6, added = 0, removed = 0, travel = 0}
+L3 GSUB2   0:g629 1:g627 2:g625 3:g630 4:g628 5:g645 5:g665
+  Work {sizeIn = 6, cursors = 6, covered = 1, hits = 1, rejects = 0, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 2, added = 1, removed = 0, travel = 0}
+hmtx   0:g629 1:g627 2:g625 3:g630 4:g628 5:g645 5:g665
+visible   31!942!9|9
+origin, symbol, (dx, dy, advance)
+0=3 (0,0,600)  1=1 (0,0,600)  2=!9 (0,0,600)  3=4 (0,0,600)  4=2 (0,0,600)  5=!9 (0,0,600)  5=|9 (0,0,600)

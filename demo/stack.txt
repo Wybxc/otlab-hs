@@ -1,0 +1,39 @@
+1  Source graph
+%0 = Input "AB"()  :: Items Char
+%1 = MapHost(%0)  :: Items Ink
+outputs %1
+
+2  Specialized graph   separate/Serial
+%0 = Input "AB"()  :: Items Char
+%1 = MapHost(%0)  :: Items Ink
+outputs %1
+
+3  Plan & liveness
+static nodes [0,1]
+S0   Advance   static widths   nodes=[]   live=[]
+S1   Attach/marks   base and mark anchors   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=1075   passes=2   glyphs=3   bytes=1108   cuts=[[0],[1]]
+
+5  Covers for chosen plan   paths=1
+* (0,0) -> (1,0)     score=0
+* (1,0) -> (2,0)   GPOS4 GPOS6  score=1075
+
+6  Selected lookup IR
+S[0] -> static hmtx
+S[1] -> L0 GPOS4 rows=1, L1 GPOS6 rows=1
+
+separate/Serial   score=1075   passes=2   glyphs=3   bytes=1108   cuts=[[0],[1]]
+
+7  Execution
+Input "ABBBBABBABABBB"   origin:gid
+cmap   0:g1 1:g2 2:g2 3:g2 4:g2 5:g1 6:g2 7:g2 8:g1 9:g2 10:g1 11:g2 12:g2 13:g2
+hmtx   0:g1 1:g2 2:g2 3:g2 4:g2 5:g1 6:g2 7:g2 8:g1 9:g2 10:g1 11:g2 12:g2 13:g2
+L0 GPOS4   0:g1 1:g2 2:g2 3:g2 4:g2 5:g1 6:g2 7:g2 8:g1 9:g2 10:g1 11:g2 12:g2 13:g2
+  Work {sizeIn = 14, cursors = 14, covered = 10, hits = 10, rejects = 0, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 10, added = 0, removed = 0, travel = 20}
+L1 GPOS6   0:g1 1:g2 2:g2 3:g2 4:g2 5:g1 6:g2 7:g2 8:g1 9:g2 10:g1 11:g2 12:g2 13:g2
+  Work {sizeIn = 14, cursors = 14, covered = 10, hits = 6, rejects = 4, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 6, added = 0, removed = 0, travel = 6}
+visible   dotdotdotdotdotdotdotdotdotdotdotdotdotdot
+origin, symbol, (dx, dy, advance)
+0=dot (0,0,600)  1=dot (-600,160,0)  2=dot (-600,320,0)  3=dot (-600,480,0)  4=dot (-600,640,0)  5=dot (0,0,600)  6=dot (-600,160,0)  7=dot (-600,320,0)  8=dot (0,0,600)  9=dot (-600,160,0)  10=dot (0,0,600)  11=dot (-600,160,0)  12=dot (-600,320,0)  13=dot (-600,480,0)

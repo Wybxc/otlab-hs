@@ -1,0 +1,47 @@
+1  Source graph
+%0 = Input "A"()  :: Items Char
+%1 = Replace First(%0)  :: Segments Ink
+outputs %1
+
+2  Specialized graph   separate/Serial
+%0 = Input "A"()  :: Items Char
+%1 = Replace First(%0)  :: Segments Ink
+outputs %1
+
+3  Plan & liveness
+static nodes [0]
+S0   Rewrite/contract 1   longest literal   nodes=[1]   live=[1]
+S1   Local Forward states=1 inputs=3 preview=None   unconsumed literals   nodes=[1]   live=[1]
+S2   Rewrite/expand 1   expand owned fragments   nodes=[]   live=[]
+S3   Advance   static widths   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=2280   passes=3   glyphs=6   bytes=1968   cuts=[[0],[1],[2],[3]]
+
+5  Covers for chosen plan   paths=1
+* (0,0) -> (1,0)   GSUB4  score=1304
+* (1,0) -> (2,0)   GSUB1  score=760
+* (2,0) -> (3,0)   GSUB2  score=216
+* (3,0) -> (4,0)     score=0
+
+6  Selected lookup IR
+S[0] -> L0 GSUB4 rows=1
+S[1] -> L1 GSUB1 rows=1
+S[2] -> L2 GSUB2 rows=1
+S[3] -> static hmtx
+
+separate/Serial   score=2280   passes=3   glyphs=6   bytes=1968   cuts=[[0],[1],[2],[3]]
+
+7  Execution
+Input "AAAAA"   origin:gid
+cmap   0:g1 1:g1 2:g1 3:g1 4:g1
+L0 GSUB4   0:g3 2:g3 4:g1
+  Work {sizeIn = 5, cursors = 3, covered = 3, hits = 2, rejects = 1, passedReads = 2, failedReads = 0, boundaries = 1, switches = 0, helpers = 0, writes = 2, added = 0, removed = 2, travel = 0}
+L1 GSUB1   0:g3 2:g3 4:g2
+  Work {sizeIn = 3, cursors = 3, covered = 3, hits = 3, rejects = 0, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 3, added = 0, removed = 0, travel = 0}
+L2 GSUB2   0:g3 2:g3 4:g5 4:g4
+  Work {sizeIn = 3, cursors = 3, covered = 1, hits = 1, rejects = 0, passedReads = 0, failedReads = 0, boundaries = 0, switches = 0, helpers = 0, writes = 2, added = 1, removed = 0, travel = 0}
+hmtx   0:g3 2:g3 4:g5 4:g4
+visible   AA10
+origin, symbol, (dx, dy, advance)
+0=A (0,0,600)  2=A (0,0,600)  4=1 (0,0,600)  4=0 (0,0,600)

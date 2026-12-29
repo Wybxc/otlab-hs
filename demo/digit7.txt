@@ -1,0 +1,36 @@
+1  Source graph
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = MapHost(%1)  :: Items Int
+%3 = MapHost(%2)  :: Items Ink
+outputs %3
+
+2  Specialized graph   separate/Serial
+%0 = Input "0123456789"()  :: Items Char
+%1 = MapHost(%0)  :: Items Int
+%2 = MapHost(%1)  :: Items Int
+%3 = MapHost(%2)  :: Items Ink
+outputs %3
+
+3  Plan & liveness
+static nodes [0,1,2,3]
+S0   Advance   static widths   nodes=[]   live=[]
+
+4  Linked candidates   (weighted model score)
+separate/Serial   score=0   passes=0   glyphs=11   bytes=2964   cuts=[[0]]
+
+5  Covers for chosen plan   paths=1
+* (0,0) -> (1,0)     score=0
+
+6  Selected lookup IR
+S[0] -> static hmtx
+
+separate/Serial   score=0   passes=0   glyphs=11   bytes=2964   cuts=[[0]]
+
+7  Execution
+Input "987"   origin:gid
+cmap   0:g10 1:g9 2:g8
+hmtx   0:g10 1:g9 2:g8
+visible   210
+origin, symbol, (dx, dy, advance)
+0=2 (0,0,600)  1=1 (0,0,600)  2=0 (0,0,600)

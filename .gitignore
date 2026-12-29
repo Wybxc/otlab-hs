@@ -1,0 +1,7 @@
+.build/
+dist-newstyle/
+build/
+Divisibility.ttf
+*.hi
+*.o
+.DS_Store

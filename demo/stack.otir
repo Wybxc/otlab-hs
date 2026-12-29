@@ -1,0 +1,9 @@
+IR {cmap = fromList [('A',G 1 0),('B',G 2 0)]
+   ,metrics = fromList
+      [(G 0 0,Metric {outline = Nothing, width = 0})
+      ,(G 1 0,Metric {outline = Just "dot", width = 600})
+      ,(G 2 0,Metric {outline = Just "dot", width = 0})]
+   ,lookups =
+      [MarkAttach Base (fromList [(G 1 0,(0,160))]) (fromList [(G 2 0,(0,0))])
+      ,MarkAttach Mark (fromList [(G 2 0,(0,160))]) (fromList [(G 2 0,(0,0))])]
+   }
